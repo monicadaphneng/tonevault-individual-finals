@@ -56,7 +56,7 @@ VALUES
         'Electric Guitar',
         3450000,
         1,
-        'https://backend.cartervintage.com/sized-images/2BA6HRjgtWtExGwfsgBD6nYtxhV/34O3bzY15WHRi8hhH8qEwHjzHgf/product.jpeg'
+        'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/stratocaster-sunburst.png'
     ),
     (
         'TV-008',
