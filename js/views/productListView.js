@@ -1,104 +1,103 @@
 
-window.ProductListView = function ({
-    products,
+function ProductListView({
     loading,
     error,
-    searchQuery,
-    setSearchQuery,
+    searchInput,
+    setSearchInput,
+    submitSearch,
     selectedCategory,
     setSelectedCategory,
     filteredProducts,
     loadProducts,
     onSelectProduct
 }) {
+    if (loading) {
+        return (
+            <main className="page-container">
+                <p>Loading guitars...</p>
+            </main>
+        );
+    }
+
+    if (error) {
+        return (
+            <main className="page-container">
+                <h1>We couldn't load the collection</h1>
+                <p>{error}</p>
+                <button onClick={() => loadProducts()}>
+                    Retry
+                </button>
+            </main>
+        );
+    }
+
     return (
-        <main className="products-page">
-            <section className="page-heading">
+        <main className="page-container">
+            <section className="collection-heading">
                 <p className="eyebrow">THE TONEVAULT COLLECTION</p>
-                <h1>Explore the guitars</h1>
-                <p>
-                    Discover instruments with character, history,
-                    and their own distinctive sound.
-                </p>
+                <h1>Find Your Sound</h1>
+                <p>Explore authenticated and carefully selected guitars.</p>
             </section>
 
-            <section className="product-controls">
-                <input
-                    type="search"
-                    placeholder="Search guitars..."
-                    value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    aria-label="Search guitars"
-                />
+            <section className="collection-controls">
+                <div className="search-controls">
+                    <input
+                        type="search"
+                        placeholder="Search guitars..."
+                        value={searchInput}
+                        onChange={(event) => setSearchInput(event.target.value)}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                                submitSearch();
+                            }
+                        }}
+                        aria-label="Search guitars"
+                    />
+
+                    <button onClick={submitSearch}>
+                        Search
+                    </button>
+                </div>
 
                 <select
                     value={selectedCategory}
-                    onChange={(event) =>
-                        setSelectedCategory(event.target.value)
-                    }
+                    onChange={(event) => setSelectedCategory(event.target.value)}
                     aria-label="Filter by category"
                 >
                     <option value="All">All categories</option>
                     <option value="Electric Guitar">Electric Guitar</option>
-                    <option value="Semi-Hollow Guitar">
-                        Semi-Hollow Guitar
-                    </option>
+                    <option value="Semi-Hollow Guitar">Semi-Hollow Guitar</option>
                 </select>
             </section>
 
-            {loading && <p role="status">Loading guitars...</p>}
-
-            {!loading && error && (
-                <section className="state-message" role="alert">
-                    <h2>We couldn't load the collection.</h2>
-                    <p>{error}</p>
-                    <button onClick={loadProducts}>Try again</button>
+            {filteredProducts.length === 0 ? (
+                <p>No guitars found. Try another search.</p>
+            ) : (
+                <section className="product-grid">
+                    {filteredProducts.map((product) => (
+                        <button
+                            className="product-card-button"
+                            key={product.id}
+                            onClick={() => onSelectProduct(product.id)}
+                        >
+                            <img
+                                src={product.image_url}
+                                alt={product.name}
+                            />
+                            <div className="product-card-content">
+                                <h2>{product.name}</h2>
+                                <p>{product.category}</p>
+                                <p>
+                                    ₱{Number(product.price).toLocaleString("en-PH")}
+                                </p>
+                                <span>
+                                    {product.stockStatus}
+                                </span>
+                            </div>
+                        </button>
+                    ))}
                 </section>
-            )}
-
-            {!loading && !error && filteredProducts.length === 0 && (
-                <section className="state-message">
-                    <h2>No guitars found.</h2>
-                    <p>
-                        Try another search term or choose a different category.
-                    </p>
-                </section>
-            )}
-
-            {!loading && !error && filteredProducts.length > 0 && (
-                <>
-                    <p className="results-count">
-                        {filteredProducts.length} guitars available
-                    </p>
-
-                    <section className="product-grid">
-                        {filteredProducts.map((product) => (
-                            <article className="product-card" key={product.id}>
-                                <button
-                                    className="product-card-button"
-                                    onClick={() => onSelectProduct(product.id)}
-                                >
-                                    <img
-                                        src={product.image_url}
-                                        alt={product.name}
-                                    />
-
-                                    <div className="product-card-info">
-                                        <p className="product-category">
-                                            {product.category}
-                                        </p>
-                                        <h2>{product.name}</h2>
-                                        <p className="product-price">
-                                            ₱{Number(product.price).toLocaleString("en-PH")}
-                                        </p>
-                                        <span>View details →</span>
-                                    </div>
-                                </button>
-                            </article>
-                        ))}
-                    </section>
-                </>
             )}
         </main>
     );
-};
+}

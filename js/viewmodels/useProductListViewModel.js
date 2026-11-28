@@ -1,3 +1,4 @@
+
 {
 const { useEffect, useState } = React;
 
@@ -5,16 +6,22 @@ window.useProductListViewModel = function () {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    // Search input is what the user is currently typing
+    const [searchInput, setSearchInput] = useState("");
+
+    // Search query is what gets sent to Supabase
     const [searchQuery, setSearchQuery] = useState("");
+
     const [selectedCategory, setSelectedCategory] = useState("All");
 
-    // Load products from the Model
-    async function loadProducts() {
+    // Load products from Supabase
+    async function loadProducts(query = searchQuery) {
         setLoading(true);
         setError("");
 
         try {
-            const data = await getProducts();
+            const data = await getProducts(query);
             setProducts(data);
         } catch (err) {
             setError(err.message || "Something went wrong.");
@@ -23,29 +30,41 @@ window.useProductListViewModel = function () {
         }
     }
 
-    // Fetch products when the screen first opens
+    // Fetch products only when the submitted search changes
     useEffect(() => {
-        loadProducts();
-    }, []);
+        loadProducts(searchQuery);
+    }, [searchQuery]);
 
-    // Single computed field: filtered products
-    const filteredProducts = products.filter((product) => {
-        const matchesSearch =
-            product.name.toLowerCase().includes(searchQuery.toLowerCase());
+    // Submit the search when the user presses Enter or Search
+    function submitSearch() {
+        setSearchQuery(searchInput);
+    }
 
-        const matchesCategory =
-            selectedCategory === "All" ||
-            product.category === selectedCategory;
-
-        return matchesSearch && matchesCategory;
-    });
+    // Apply category filtering and calculate stock status
+    const filteredProducts = products
+        .filter(product => {
+            return selectedCategory === "All" ||
+                product.category === selectedCategory;
+        })
+        .map(product => ({
+            ...product,
+            stockStatus:
+                product.stock === 0
+                    ? "Sold out"
+                    : product.stock === 1
+                        ? "Low stock"
+                        : "In stock"
+        }));
 
     return {
         products,
         loading,
         error,
+        searchInput,
+        setSearchInput,
         searchQuery,
         setSearchQuery,
+        submitSearch,
         selectedCategory,
         setSelectedCategory,
         filteredProducts,

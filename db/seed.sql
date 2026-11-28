@@ -7,7 +7,7 @@ VALUES
         '1965 Fender Stratocaster - Olympic White',
         'Electric Guitar',
         485000,
-        1,
+        5,
         'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/stratocaster.png'
     ),
     (
@@ -15,7 +15,7 @@ VALUES
         '1959 Gibson Les Paul Standard - Cherry Sunburst',
         'Electric Guitar',
         2850000,
-        1,
+        5,
         'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/les-paul.png'
     ),
     (
@@ -23,7 +23,7 @@ VALUES
         '1972 Fender Telecaster - Olympic White',
         'Electric Guitar',
         265000,
-        1,
+        5,
         'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/telecaster.png'
     ),
     (
@@ -31,7 +31,7 @@ VALUES
         '1964 Gibson ES-335 - Cherry',
         'Semi-Hollow Guitar',
         195000,
-        1,
+        5,
         'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/es-335.png'
     ),
     (
@@ -39,7 +39,7 @@ VALUES
         '2016 PRS Custom 24 - Cobalt Blue',
         'Electric Guitar',
         168000,
-        1,
+        5,
         'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/prs-custom24.png'
     ),
     (
@@ -47,7 +47,7 @@ VALUES
         '1968 Fender Jazzmaster - Aquamarine Blue',
         'Electric Guitar',
         325000,
-        1,
+        5,
         'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/jazzmaster.png'
     ),
     (
@@ -63,7 +63,7 @@ VALUES
         '1961 Gibson SG Standard - Cherry',
         'Electric Guitar',
         420000,
-        1,
+        0,
         'https://www.gibson.com/cdn/shop/files/SG6100VENH1_3_Front.png?v=1767731504&width=880'
     )
 ON CONFLICT (sku) DO UPDATE SET

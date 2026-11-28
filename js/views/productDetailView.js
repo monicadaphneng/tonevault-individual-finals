@@ -74,11 +74,7 @@ window.ProductDetailView = function ({
 
                             <div>
                                 <span>Availability</span>
-                                <strong>
-                                    {product.stock > 0
-                                        ? "In stock"
-                                        : "Out of stock"}
-                                </strong>
+                                <strong>{product.stockStatus}</strong>
                             </div>
                         </div>
                     </div>
