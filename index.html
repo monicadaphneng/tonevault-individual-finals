@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover exceptional pre-owned and vintage guitars with ToneVault." />
+
+    <title>ToneVault | Find Your Sound</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+
+    <!-- Babel converts JSX using the classic React runtime -->
+    <script src="https://unpkg.com/@babel/standalone@7.25.9/babel.min.js"></script>
+    <!-- Supabase configuration -->
+    <script src="config.js"></script>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <!-- Load Model first -->
+    <script src="js/models/productModel.js"></script>
+
+    <!-- Load ViewModels -->
+    <script src="js/viewmodels/useProductListViewModel.js"></script>
+    <script src="js/viewmodels/useProductDetailViewModel.js"></script>
+
+    <!-- Load Views -->
+    <script type="text/babel" data-presets="react" src="js/views/homeView.js"></script>
+    <script type="text/babel" data-presets="react" src="js/views/productListView.js"></script>
+    <script type="text/babel" data-presets="react" src="js/views/productDetailView.js"></script>
+
+    <!-- Load main application last -->
+    <script type="text/babel" data-presets="react" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Keep Supabase credentials private
+config.js
+# Ignore temporary image editing files
+image-work/
