@@ -1,3 +1,4 @@
+
 INSERT INTO public.products
     (sku, name, category, price, stock, image_url)
 VALUES
@@ -7,7 +8,7 @@ VALUES
         'Electric Guitar',
         485000,
         1,
-        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/stratocaster.png'
     ),
     (
         'TV-002',
@@ -15,7 +16,7 @@ VALUES
         'Electric Guitar',
         2850000,
         1,
-        'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/les-paul.png'
     ),
     (
         'TV-003',
@@ -23,7 +24,7 @@ VALUES
         'Electric Guitar',
         265000,
         1,
-        'https://images.unsplash.com/photo-1508183578693-95d001c0c289?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/telecaster.png'
     ),
     (
         'TV-004',
@@ -31,7 +32,7 @@ VALUES
         'Semi-Hollow Guitar',
         195000,
         1,
-        'https://images.unsplash.com/photo-1556449895-a33c9dba33dd?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/es-335.png'
     ),
     (
         'TV-005',
@@ -39,7 +40,7 @@ VALUES
         'Electric Guitar',
         168000,
         1,
-        'https://images.unsplash.com/photo-1550291659-44e8d0e8a4b5?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/monicadaphneng/tonevault-individual-finals/main/images/prs-custom24.png'
     ),
     (
         'TV-006',
@@ -47,7 +48,7 @@ VALUES
         'Electric Guitar',
         325000,
         1,
-        'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1600&q=80'
+        'https://raw.githubusercontent.com/perez234910/tonevault/g2/m3-challenge-2-evidence/public/guitars/jazzmaster.png'
     ),
     (
         'TV-007',
@@ -55,7 +56,7 @@ VALUES
         'Electric Guitar',
         3450000,
         1,
-        'https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=1600&q=80'
+        'https://backend.cartervintage.com/sized-images/2BA6HRjgtWtExGwfsgBD6nYtxhV/34O3bzY15WHRi8hhH8qEwHjzHgf/product.jpeg'
     ),
     (
         'TV-008',
@@ -63,7 +64,7 @@ VALUES
         'Electric Guitar',
         420000,
         1,
-        'https://images.unsplash.com/photo-1516925043377-52c8fb5c4c1e?auto=format&fit=crop&w=1600&q=80'
+        'https://www.gibson.com/cdn/shop/files/SG6100VENH1_3_Front.png?v=1767731504&width=880'
     )
 ON CONFLICT (sku) DO UPDATE SET
     name = EXCLUDED.name,
